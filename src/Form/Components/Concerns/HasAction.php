@@ -4,24 +4,25 @@ namespace Webform\Form\Components\Concerns;
 
 use Closure;
 use UnexpectedValueException;
+use Webform\Action\Action;
 use Webform\Cms\Contracts\HasAction as HasActionContract;
 use Webform\Form\FormSubmission;
 
 trait HasAction
 {
-    protected ?Closure $action = null;
+    protected Closure|Action|null $action = null;
 
     public function hasAction(): bool
     {
         return $this->action !== null;
     }
 
-    public function getAction(): ?Closure
+    public function getAction(): Closure|Action|null
     {
         return $this->action;
     }
 
-    public function action(?Closure $action): static
+    public function action(Closure|Action|null $action): static
     {
         $this->action = $action;
 

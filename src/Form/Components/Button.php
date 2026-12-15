@@ -4,6 +4,7 @@ namespace Webform\Form\Components;
 
 use Closure;
 use Kirby\Toolkit\Str;
+use Webform\Action\Action;
 
 class Button extends Component
 {
@@ -57,6 +58,13 @@ class Button extends Component
 
     public function trigger(array $parameters = []): mixed
     {
-        return $this->evaluate($this->getAction(), $parameters);
+        $action = $this->getAction();
+
+        $value = match (true) {
+            $action instanceof Action => $this->evaluate($action->execute(...), $parameters),
+            default => $this->evaluate($action, $parameters),
+        };
+
+        return $value;
     }
 }
